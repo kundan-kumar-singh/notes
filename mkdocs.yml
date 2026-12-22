@@ -13,7 +13,10 @@ theme:
 extra_css: [stylesheets/extra.css]
 # Mermaid is hosted here at a fixed version so the theme does not fetch it from unpkg.com. Keep it after mermaid-arrows.js.
 extra_javascript: [javascripts/mermaid-arrows.js, javascripts/mermaid-11.17.2.min.js]
-plugins: [search]
+plugins:
+  - search
+  - privacy:
+      assets_exclude: ["static.cloudflareinsights.com/*"]
 validation:
   omitted_files: warn
   links: {anchors: warn, unrecognized_links: warn}
