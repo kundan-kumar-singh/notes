@@ -2,7 +2,7 @@
 hide: [toc]
 ---
 
-# Engineering Notes
+# My engineering notebook
 
 Practical notes on web APIs, Python, FastAPI, Linux and AWS. Each page starts with a short definition and the idea in plain words, shows how it
 works with diagrams and worked examples, points out common mistakes, and ends with questions to check yourself.

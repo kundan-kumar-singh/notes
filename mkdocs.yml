@@ -1,4 +1,4 @@
-site_name: Engineering Notes
+site_name: My engineering notebook
 site_url: https://kundansingh.dev/notes/
 site_description: Practical notes on web APIs, Python, FastAPI, Linux and AWS
 theme:

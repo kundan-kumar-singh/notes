@@ -1,4 +1,4 @@
-# Engineering Notes
+# My engineering notebook
 
 A static site built with [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/).
 
