@@ -1,0 +1,112 @@
+site_name: Engineering Notes
+site_url: https://kundansingh.dev/notes/
+site_description: Practical notes on web APIs, Python, FastAPI, Linux and AWS
+theme:
+  name: material
+  font: {text: Inter, code: JetBrains Mono}
+  icon: {logo: material/notebook-outline}
+  palette:
+    - {scheme: default, primary: custom, accent: custom, media: "(prefers-color-scheme: light)", toggle: {icon: material/weather-night, name: Dark mode}}
+    - {scheme: slate, primary: custom, accent: custom, media: "(prefers-color-scheme: dark)", toggle: {icon: material/weather-sunny, name: Light mode}}
+  features: [navigation.instant, navigation.tracking, navigation.path, navigation.top, navigation.footer, navigation.indexes, search.suggest, search.highlight, content.code.copy, content.tooltips, toc.follow]
+extra_css: [stylesheets/extra.css]
+# Mermaid is hosted here at a fixed version so the theme does not fetch it from unpkg.com. Keep it after mermaid-arrows.js.
+extra_javascript: [javascripts/mermaid-arrows.js, javascripts/mermaid-11.17.2.min.js]
+plugins: [search]
+validation:
+  omitted_files: warn
+  links: {anchors: warn, unrecognized_links: warn}
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - tables
+  - md_in_html
+  - mdx_truly_sane_lists
+  - toc: {permalink: true, slugify: !!python/object/apply:pymdownx.slugs.slugify {kwds: {case: lower}}}
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.magiclink
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - {name: mermaid, class: mermaid, format: !!python/name:pymdownx.superfences.fence_code_format }
+  - pymdownx.snippets: {base_path: ["."], check_paths: true, auto_append: [includes/glossary.md]}
+nav:
+  - Home: index.md
+  - "Web fundamentals: how APIs talk":
+      - "API": web/api.md
+      - "Client, server, host, port & localhost": web/client-server-localhost.md
+      - "HTTP": web/http.md
+      - "URL / URI": web/url.md
+      - "HTTP methods": web/http-methods.md
+      - "Status codes": web/status-codes.md
+      - "Headers": web/headers.md
+      - "JSON & message bodies": web/json.md
+      - "REST": web/rest.md
+      - "Idempotency": web/idempotency.md
+  - "Python foundations used by FastAPI":
+      - "Type hints": python/type-hints.md
+      - "Annotated & Literal": python/annotated-literal.md
+      - "Decorators": python/decorators.md
+      - "Unpacking, comprehensions, slicing & dicts": python/unpacking-comprehensions.md
+  - "FastAPI":
+      - "ASGI & Uvicorn": fastapi/asgi-uvicorn.md
+      - "FastAPI overview": fastapi/fastapi.md
+      - "Path parameters": fastapi/path-parameters.md
+      - "Query parameters": fastapi/query-parameters.md
+      - "Request body": fastapi/request-body.md
+      - "Header parameters": fastapi/header-parameters.md
+      - "Data validation": fastapi/data-validation.md
+      - "Pydantic": fastapi/pydantic.md
+      - "Response model": fastapi/response-model.md
+      - "Error handling": fastapi/error-handling.md
+      - "Dependency injection": fastapi/dependency-injection.md
+      - "OpenAPI & Swagger UI": fastapi/openapi-swagger.md
+  - "Tools":
+      - "curl": tools/curl.md
+  - "API design patterns":
+      - "CRUD & partial updates": design/crud-partial-updates.md
+      - "Pagination": design/pagination.md
+      - "Authentication vs authorization": design/authentication-authorization.md
+      - "Rate limiting": design/rate-limiting.md
+      - "Background tasks": design/background-tasks.md
+      - "LLM structured output": design/llm-structured-output.md
+  - "Python concurrency":
+      - "Processes, threads & concurrency": concurrency/processes-threads.md
+      - "The GIL": concurrency/gil.md
+      - "threading": concurrency/threading.md
+      - "multiprocessing": concurrency/multiprocessing.md
+      - "concurrent.futures": concurrency/concurrent-futures.md
+      - "asyncio": concurrency/asyncio.md
+      - "Running blocking code from asyncio": concurrency/asyncio-executors.md
+  - "Linux for engineers":
+      - "Linux, Ubuntu & VMs (Multipass)": linux/linux-vms.md
+      - "Filesystem & navigation": linux/filesystem.md
+      - "Users, groups, root & sudo": linux/users-groups.md
+      - "Permissions & ownership": linux/permissions.md
+      - "Processes, PIDs & ports": linux/processes.md
+      - "Background jobs, signals & nohup": linux/jobs-signals.md
+      - "Logs & I/O redirection": linux/redirection-logs.md
+      - "Shell scripting (Bash)": linux/shell-scripting.md
+      - "Environment variables": linux/environment-variables.md
+  - "Cloud & AWS":
+      - "Cloud computing": cloud/cloud-computing.md
+      - "Networking basics": cloud/networking-basics.md
+      - "AWS account, root user & billing": cloud/aws-account-billing.md
+      - "IAM": cloud/iam.md
+      - "AWS CLI": cloud/aws-cli.md
+      - "AWS CLI command sheet": cloud/aws-cli-commands.md
+      - "VPC, subnets & security groups": cloud/vpc-security-groups.md
+      - "SSH": tools/ssh.md
+      - "EC2": cloud/ec2.md
+      - "S3": cloud/s3.md
+      - "RDS": cloud/rds.md
+  - "AI risk & governance":
+      - "NIST AI RMF": ai/nist-ai-rmf.md
+  - Practice:
+      - "Project: booking API": project.md
+      - Exercises: exercises.md
+      - Example scripts: examples.md
+  - Glossary: glossary.md
+  - "kundansingh.dev ↗": https://kundansingh.dev/

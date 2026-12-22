@@ -1,0 +1,16 @@
+{
+  "Rules": [
+    {
+      "ID": "ticket-pdfs-archive",
+      "Status": "Enabled",
+      "Filter": { "Prefix": "ticket-pdfs/" },
+      "Transitions": [
+        { "Days": 30,  "StorageClass": "STANDARD_IA" },
+        { "Days": 90,  "StorageClass": "GLACIER" },
+        { "Days": 365, "StorageClass": "DEEP_ARCHIVE" }
+      ],
+      "Expiration": { "Days": 1825 },
+      "NoncurrentVersionExpiration": { "NoncurrentDays": 30 }
+    }
+  ]
+}
