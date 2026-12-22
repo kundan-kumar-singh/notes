@@ -1,0 +1,55 @@
+:root {
+  --md-primary-fg-color: #14161a;
+  --md-primary-fg-color--light: #2a2d33;
+  --md-primary-fg-color--dark: #0a0b0d;
+  --md-primary-bg-color: #f6f3ee;
+}
+[data-md-color-scheme="default"] { --md-accent-fg-color: #b8430f; --md-typeset-a-color: #b8430f; }
+[data-md-color-scheme="slate"] { --md-accent-fg-color: #ff9a6f; --md-typeset-a-color: #ff8f5f; }
+.md-typeset .md-button { color: var(--md-typeset-a-color); border-color: currentColor; }
+.md-typeset .md-button:is(:focus, :hover) { background: var(--md-accent-fg-color); border-color: var(--md-accent-fg-color); color: #14161a; }
+[data-md-color-scheme="default"] .md-typeset .md-button:is(:focus, :hover) { color: #fff; }
+.md-typeset .md-button--primary { background: #b8430f; border-color: #b8430f; color: #fff; }
+
+/* Hand-drawn charts: colours follow the light and dark themes */
+.md-typeset figure.chart { width: 100%; max-width: 100%; margin: 1.2em 0; text-align: left; }
+.md-typeset figure.chart figcaption { max-width: none; margin: .4em 0 0; font-style: normal; opacity: .8; }
+.chart { --c1: #b8430f; --c2: #2f5fb3; --c3: #b3261e; }
+[data-md-color-scheme="slate"] .chart { --c1: #ff8f5f; --c2: #8ab0ff; --c3: #ff8a80; }
+.chart svg { display: block; width: 100%; height: auto; }
+.chart text { font: 14px var(--md-text-font-family, sans-serif); fill: var(--md-default-fg-color); }
+.chart .h { font-weight: 700; }
+.chart .s { font-size: 12px; fill: var(--md-default-fg-color--light); }
+.chart .a { fill: var(--c1); }
+.chart .b { fill: var(--c2); }
+.chart .w { fill: var(--md-default-fg-color--lightest); }
+.chart .x { fill: none; stroke: var(--c3); stroke-width: 1.5; stroke-dasharray: 5 3; }
+.chart .on { font-size: 13px; }
+.chart .at, .chart .bt { fill: var(--md-default-bg-color); }
+.chart .xt { fill: var(--c3); }
+.chart .grid { stroke: var(--md-default-fg-color--lightest); }
+.chart .box { fill: none; stroke: var(--md-default-fg-color--lighter); }
+.chart .hot { fill: var(--c1); opacity: .12; }
+.chart .la, .chart .lb { fill: none; stroke: var(--c1); stroke-width: 3; }
+.chart .lb { stroke: var(--c2); stroke-width: 2; }
+.chart .dash { stroke-dasharray: 6 4; }
+@media (max-width: 44.9em) { .chart { overflow-x: auto; } .chart svg { min-width: 560px; } }
+
+/* Left menu heading on wide screens (the phone menu keeps the site name) */
+@media (min-width: 76.25em) {
+  .md-nav--primary > .md-nav__title { font-size: 0; }
+  .md-nav--primary > .md-nav__title::after { content: "All topics"; font-size: .7rem; }
+}
+
+/* Home page: questions sit in a right-hand bar on wide screens and in the page on phones */
+.md-typeset .ask ul { list-style: none; margin: 0; }
+.md-typeset .ask li { margin: 0 0 .5em; }
+@media (min-width: 60em) {
+  .md-content__inner:has(.ask) { position: relative; padding-right: 13.2rem; }
+  .ask { position: absolute; inset: 1.15rem 0 0 auto; width: 11.6rem; }
+  .ask > div { position: sticky; top: 3.6rem; max-height: calc(100vh - 6rem); overflow-y: auto; scrollbar-width: thin; font-size: .7rem; line-height: 1.4; }
+  .md-typeset .ask h2 { font-size: .7rem; font-weight: 700; margin: 0 0 .8em; color: var(--md-default-fg-color--light); }
+  .md-typeset .ask p { margin: 1.2em 0 .5em; }
+  .md-typeset .ask a { color: var(--md-default-fg-color); }
+  .md-typeset .ask a:is(:hover, :focus) { color: var(--md-accent-fg-color); }
+}
